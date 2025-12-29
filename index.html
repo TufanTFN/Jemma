@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MD OFFICE PRO | ENTERPRISE PORTAL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #6366f1; --slate: #0f172a; --success: #10b981; --danger: #ef4444; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; margin: 0; }
+        .hidden { display: none !important; }
+        #authBox { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #6366f1, #a855f7); }
+        .auth-card { background: white; padding: 40px; border-radius: 20px; width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .btn-main { width: 100%; padding: 14px; border: none; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-main:hover { opacity: 0.9; transform: translateY(-1px); }
+        .top-nav { background: white; padding: 15px 30px; display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; align-items: center; }
+        .card { background: white; border-radius: 16px; padding: 25px; border: 1px solid #e2e8f0; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        input, select { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #e2e8f0; box-sizing: border-box; }
+        
+        /* PRICING STYLES */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .price-card { border: 2px solid #e2e8f0; padding: 20px; border-radius: 15px; text-align: center; transition: 0.3s; }
+        .price-card:hover { border-color: var(--primary); }
+        .price-card.featured { border-color: var(--primary); background: #f5f3ff; transform: scale(1.03); }
+        .price-val { font-size: 28px; font-weight: 800; color: var(--slate); margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div id="authBox">
+        <div class="auth-card" id="loginUI">
+            <h2 align="center">Office Login</h2>
+            <input type="email" id="logEmail" placeholder="Email Address">
+            <input type="password" id="logPass" placeholder="Password">
+            <button onclick="auth('login')" class="btn-main">Secure Sign In</button>
+            <p align="center" style="font-size:12px; margin-top:15px;">
+                <span onclick="toggleAuth('forgot')" style="color:var(--danger); cursor:pointer;">Forgot Password?</span> | 
+                <span onclick="toggleAuth('signup')" style="color:var(--primary); cursor:pointer;">New Office Trial</span>
+            </p>
+        </div>
+
+        <div class="auth-card hidden" id="signupUI">
+            <h2 align="center">Setup MD Office</h2>
+            <input type="email" id="regEmail" placeholder="Email">
+            <input type="password" id="regPass" placeholder="Password">
+            <input type="text" id="regAns1" placeholder="Recovery Q1: Favorite City?">
+            <input type="text" id="regAns2" placeholder="Recovery Q2: First School?">
+            <button onclick="mdSignup()" class="btn-main">Initialize Trial</button>
+            <p align="center" onclick="toggleAuth('login')" style="cursor:pointer; font-size:12px; margin-top:10px;">Back to Login</p>
+        </div>
+
+        <div class="auth-card hidden" id="forgotUI">
+            <h2 align="center">Account Recovery</h2>
+            <input type="email" id="fEmail" placeholder="Account Email">
+            <input type="text" id="fAns1" placeholder="Favorite City?">
+            <input type="text" id="fAns2" placeholder="First School?">
+            <input type="password" id="fNewPass" placeholder="New Password">
+            <button onclick="recoverPass()" class="btn-main">Reset Password</button>
+            <p align="center" onclick="toggleAuth('login')" style="cursor:pointer; font-size:12px; margin-top:10px;">Back to Login</p>
+        </div>
+    </div>
+
+    <div id="appBox" class="hidden">
+        <nav class="top-nav">
+            <b style="color:var(--primary); font-size:20px;"><i class="fa-solid fa-cube"></i> MD OFFICE PRO</b>
+            <button onclick="location.reload()" style="background:var(--slate); color:white; border:none; padding:8px 18px; border-radius:10px; cursor:pointer; font-weight:600;">Sign Out</button>
+        </nav>
+
+        <div style="max-width:1000px; margin:30px auto; padding:0 20px;">
+            
+            <div id="mdNav" class="hidden" style="display:flex; gap:10px; margin-bottom:25px;">
+                <button onclick="show('pipeTab')" class="btn-main" style="padding:10px; flex:1;">Applicants</button>
+                <button onclick="show('staffTab')" class="btn-main" style="padding:10px; flex:1; background:var(--slate);">Staff Control</button>
+                <button onclick="show('licTab')" class="btn-main" style="padding:10px; flex:1; background:var(--slate);">License & Upgrade</button>
+            </div>
+
+            <div id="licTab" class="card hidden">
+                <h2 align="center">System Activation</h2>
+                <div style="background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:15px; border-radius:12px; text-align:center; margin-bottom:20px; font-size:14px;">
+                    Unlock full office management and recruiter accounts. Enter your key or purchase below.
+                </div>
+                <input type="text" id="licKey" placeholder="Paste PRO-XXXX-XXXX Key Here" style="text-align:center; font-size:18px; font-weight:800; color:var(--primary);">
+                <button onclick="activate()" class="btn-main" style="background:var(--success);">Activate License</button>
+                
+                <hr style="margin:40px 0; border:0; border-top:1px solid #e2e8f0;">
+                
+                <h3 align="center">Subscription Tiers</h3>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <b>30 DAY PRO</b>
+                        <div class="price-val">₦15,000</div>
+                        <ul style="text-align:left; font-size:12px; padding-left:15px; color:#475569;">
+                            <li>Full Recruitment Access</li>
+                            <li>3 Recruiter Accounts</li>
+                            <li>Email Notifications</li>
+                        </ul>
+                        <button onclick="window.open('https://your-payment-link.com/basic')" class="btn-main" style="padding:10px; font-size:13px;">Buy Basic License</button>
+                    </div>
+                    <div class="price-card featured">
+                        <b>90 DAY BUSINESS</b>
+                        <div class="price-val">₦40,000</div>
+                        <ul style="text-align:left; font-size:12px; padding-left:15px; color:#475569;">
+                            <li>Unlimited Recruiter Accounts</li>
+                            <li>Advanced Data Export</li>
+                            <li>Priority Support</li>
+                        </ul>
+                        <button onclick="window.open('https://your-payment-link.com/pro')" class="btn-main" style="padding:10px; font-size:13px; background:var(--primary);">Buy Business License</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="entryTab" class="card hidden">
+                <h2 align="center">Applicant Submission</h2>
+                <input type="text" id="apName" placeholder="Full Name">
+                <input type="tel" id="apPhone" placeholder="Phone Number">
+                <input type="email" id="apEmail" placeholder="Email Address">
+                <select id="apGender"><option>Male</option><option>Female</option></select>
+                <input type="text" id="apCourse" placeholder="Course of Study">
+                <select id="apQual"><option>B.Sc / B.A</option><option>HND</option><option>OND</option><option>M.Sc</option><option>Ph.D</option></select>
+                <select id="apGrade">
+                    <option>First Class</option>
+                    <option>Second Class Upper</option>
+                    <option>Second Class Lower</option>
+                    <option>Distinction / Upper Credit</option>
+                    <option>Pass</option>
+                </select>
+                <button onclick="submitApp()" class="btn-main" style="background:var(--success);">Submit to MD Dashboard</button>
+            </div>
+
+            <div id="pipeTab" class="card hidden">
+                <h3>Recruitment Pipeline</h3>
+                <div id="pipeBody"></div>
+            </div>
+
+            <div id="devTab" class="card hidden">
+                <h3>Developer Command Center</h3>
+                <div id="adminStats" style="font-weight:600; margin-bottom:15px; padding:10px; background:#f1f5f9; border-radius:8px;"></div>
+                <button onclick="triggerWipe()" style="background:var(--danger); color:white; border:none; padding:10px; border-radius:8px; cursor:pointer; width:100%; font-weight:700;">Manual Wipe (Expired Trials)</button>
+                <hr style="margin:20px 0;">
+                <input type="number" id="keyDays" placeholder="License Duration (Days)">
+                <button onclick="genKey()" class="btn-main">Generate PRO Key</button>
+                <div id="keyDisplay" style="margin-top:15px; font-weight:800; font-size:24px; color:var(--primary); text-align:center;"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const API = "https://script.google.com/macros/s/AKfycbyEE7txyaJLnMC1U_XpIoufeSnlkjiD5BLqUtBlcS4rw3dTpwhsMtCItsdonyhFEEpDQw/exec"; 
+        let user = {};
+
+        async function auth(action) {
+            const res = await fetch(API, {method:'POST', body:JSON.stringify({action, email:document.getElementById('logEmail').value, password:document.getElementById('logPass').value})});
+            const data = await res.json();
+            if(data.success) {
+                user = data; document.getElementById('authBox').classList.add('hidden'); document.getElementById('appBox').classList.remove('hidden');
+                if(user.role === 'DEV') { show('devTab'); fetchDevStats(); }
+                else if(user.isExpired) show('licTab');
+                else if(user.role === 'MD') { document.getElementById('mdNav').classList.remove('hidden'); show('pipeTab'); loadPipeline(); }
+                else show('entryTab');
+            } else alert("Access Denied");
+        }
+
+        async function submitApp() {
+            const p = { action:'submit_applicant', name:document.getElementById('apName').value, phone:document.getElementById('apPhone').value, email:document.getElementById('apEmail').value, gender:document.getElementById('apGender').value, course:document.getElementById('apCourse').value, qual:document.getElementById('apQual').value, grade:document.getElementById('apGrade').value, submittedBy:user.email, mdEmail:user.mdEmail };
+            await fetch(API, {method:'POST', body:JSON.stringify(p)});
+            alert("Success! Entry cleared.");
+            ['apName','apPhone','apEmail','apCourse'].forEach(i => document.getElementById(i).value = "");
+            ['apGender','apQual','apGrade'].forEach(i => document.getElementById(i).selectedIndex = 0);
+        }
+
+        async function loadPipeline() {
+            const res = await fetch(API); const d = await res.json();
+            const myApps = d.filter(r => r[10] === user.email);
+            document.getElementById('pipeBody').innerHTML = myApps.map(r => `
+                <div class="card" style="border-left:5px solid var(--primary)">
+                    <span style="float:right; font-size:11px; font-weight:700; color:#64748b;">${r[7]}</span>
+                    <b>${r[0]}</b><br><small>${r[4]} | Grade: ${r[6]}</small><br>
+                    <div style="margin-top:10px;">
+                        <button onclick="upStat('${r[0]}','${r[2]}','Approved')" style="font-size:10px; color:var(--success); border:1px solid var(--success); background:none; cursor:pointer; padding:3px 8px; border-radius:4px;">Approve</button>
+                        <button onclick="upStat('${r[0]}','${r[2]}','Declined')" style="font-size:10px; color:var(--danger); border:1px solid var(--danger); background:none; cursor:pointer; padding:3px 8px; border-radius:4px; margin-left:5px;">Decline</button>
+                    </div>
+                </div>`).join('') || "No applicants yet.";
+        }
+
+        async function upStat(n, e, s) { await fetch(API, {method:'POST', body:JSON.stringify({action:'update_status', applicantName:n, applicantEmail:e, newStatus:s, mdEmail:user.email})}); loadPipeline(); }
+        async function fetchDevStats() { const res = await fetch(API, {method:'POST', body:JSON.stringify({action:'fetch_admin_stats'})}); const d = await res.json(); document.getElementById('adminStats').innerText = `Total MDs: ${d.totalMDs} | Staff: ${d.totalStaff} | Apps: ${d.totalApps}`; }
+        async function triggerWipe() { const res = await fetch(API, {method:'POST', body:JSON.stringify({action:'trigger_wipe'})}); alert(await res.text()); fetchDevStats(); }
+        async function genKey() { const res = await fetch(API, {method:'POST', body:JSON.stringify({action:'generate_key', email:user.email, days:document.getElementById('keyDays').value})}); document.getElementById('keyDisplay').innerText = await res.text(); }
+        async function activate() { const res = await fetch(API, {method:'POST', body:JSON.stringify({action:'redeem_key', email:user.email, key:document.getElementById('licKey').value})}); if(await res.text() === "Success") location.reload(); else alert("Invalid License Key"); }
+        function show(id) { ['pipeTab','licTab','entryTab','devTab','staffTab'].forEach(t => { if(document.getElementById(t)) document.getElementById(t).classList.add('hidden'); }); document.getElementById(id).classList.remove('hidden'); }
+        function toggleAuth(v) { ['loginUI','signupUI','forgotUI'].forEach(x => document.getElementById(x).classList.add('hidden')); document.getElementById(v+'UI').classList.remove('hidden'); }
+        async function mdSignup() { await fetch(API, {method:'POST', body:JSON.stringify({action:'md_signup', email:document.getElementById('regEmail').value, password:document.getElementById('regPass').value, ans1:document.getElementById('regAns1').value, ans2:document.getElementById('regAns2').value})}); toggleAuth('login'); }
+        async function recoverPass() { const res = await fetch(API, {method:'POST', body:JSON.stringify({action:'recover_password', email:document.getElementById('fEmail').value, ans1:document.getElementById('fAns1').value, ans2:document.getElementById('fAns2').value, newPass:document.getElementById('fNewPass').value})}); const d = await res.json(); if(d.success) { alert("Reset Successful! Log in now."); toggleAuth('login'); } else alert("Verification Failed."); }
+    </script>
+</body>
+</html>
